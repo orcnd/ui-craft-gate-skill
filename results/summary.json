@@ -1,0 +1,9 @@
+{"skill":"ui-craft-gate","model":"claude-sonnet (via claude -p --model sonnet)","date":"2026-12-13",
+ "iterations":[{"n":1,"with_skill":1.0,"without_skill":0.47,"cost_usd":1.49}],
+ "cases":[
+  {"name":"fix-sloppy-landing","what":"Clean up an AI-looking landing page without dropping any section or feature","with_skill":"4/4","without_skill":"1/4"},
+  {"name":"review-only-no-edits","what":"Review a page in pass order with screenshots at four widths, changing nothing","with_skill":"4/4","without_skill":"2/4"},
+  {"name":"clean-page-passes","what":"Gate a page that is already clean: measure it and do not invent changes","with_skill":"3/3","without_skill":"2/3"}],
+ "tagline":"A gate an agent passes before calling a UI done: a direction from the product, ordered craft passes, and measured proof that the AI look is gone.",
+ "steps":["Pick the mode: fix, review without edits, or gate","Measure with ui_audit.py: slop counts, overflow and tap targets at 390 px, screenshots at four widths","Write a direction from what the product does and who uses it","Run the passes in order: spacing, colour, icons, copy, type, layout, details, visuals, motion","Re-measure, compare against the original and report before and after"],
+ "improvements":["Text contrast check added to the live audit: two of three iteration 1 runs hand-wrote a WCAG contrast helper","--compare ORIGINAL added: the fix run hand-wrote a text diff to prove no content was lost; the script now flags lost sections, facts and reordering and lists every reworded heading","Live checks wait for page load and retry when the page reports no elements, after a flaky empty result in testing","The clean-page fixture had one real AA contrast miss (4.39:1) that the skill run found and fixed; the fixture was corrected so the case tests a truly clean page"]}

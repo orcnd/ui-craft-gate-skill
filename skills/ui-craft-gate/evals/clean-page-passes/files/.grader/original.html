@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larder - stock counts for small kitchens</title>
+<style>
+  :root {
+    --n-0: #fbfaf8; --n-50: #f4f2ee; --n-200: #dedad3; --n-500: #6f6a62; --n-700: #45413b; --n-900: #1f1d1a;
+    --accent: #2f6f4f; --accent-ink: #ffffff;
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px; --s-16: 64px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 400; line-height: 1.5; color: var(--n-900); background: var(--n-0); }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--s-6); }
+  nav { display: flex; justify-content: space-between; align-items: center; min-height: 64px; border-bottom: 1px solid var(--n-200); }
+  nav .brand { font-weight: 600; font-size: 18px; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  nav ul { display: flex; gap: var(--s-2); list-style: none; margin: 0; padding: 0; }
+  nav ul a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 var(--s-3); text-decoration: none; color: var(--n-700); }
+  .hero { padding: var(--s-16) 0 var(--s-12); max-width: 640px; }
+  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; font-weight: 600; margin: 0 0 var(--s-4); }
+  .hero p { font-size: 18px; color: var(--n-700); margin: 0 0 var(--s-8); }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s-6); border-radius: 8px; background: var(--accent); color: var(--accent-ink);
+         font-weight: 500; text-decoration: none; transition: background-color 150ms ease-out; }
+  .btn:hover { background: #275e43; }
+  .btn.secondary { background: transparent; color: var(--n-900); border: 1px solid var(--n-200); margin-left: var(--s-2); }
+  .shot { border: 1px solid var(--n-200); border-radius: 12px; background: var(--n-50); padding: var(--s-6); margin-bottom: var(--s-16); overflow-x: auto; }
+  .shot table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .shot th { text-align: left; font-weight: 500; color: var(--n-500); padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--n-200); }
+  .shot td { padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--n-200); }
+  .low { color: var(--accent); font-weight: 500; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s-8); margin-bottom: var(--s-16); }
+  .features svg { width: 24px; height: 24px; stroke: var(--n-700); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .features h2 { font-size: 18px; font-weight: 600; margin: var(--s-3) 0 var(--s-1); }
+  .features p { margin: 0; color: var(--n-700); }
+  .price { border-top: 1px solid var(--n-200); padding: var(--s-12) 0; }
+  .price h2 { font-size: 28px; font-weight: 600; margin: 0 0 var(--s-2); }
+  .price p { color: var(--n-700); margin: 0 0 var(--s-6); }
+  footer { border-top: 1px solid var(--n-200); padding: var(--s-6) 0; color: var(--n-500); font-size: 14px; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-2); }
+  @media (max-width: 480px) { .btn.secondary { margin: var(--s-3) 0 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#">Larder</a>
+    <ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#">Sign in</a></li></ul>
+  </nav>
+
+  <section class="hero">
+    <h1>Know what is on the shelf before you order</h1>
+    <p>Larder keeps a running count of ingredients for kitchens with one to five sites. Count on a phone at close, and the order list is ready in the morning.</p>
+    <a class="btn" href="#pricing">Try it for 30 days</a><a class="btn secondary" href="#features">See how counting works</a>
+  </section>
+
+  <div class="shot" aria-label="Example stock list">
+    <table>
+      <tr><th>Item</th><th>On hand</th><th>Par</th><th>Order</th></tr>
+      <tr><td>Plain flour, 16 kg</td><td>2</td><td>4</td><td class="low">2</td></tr>
+      <tr><td>Whole milk, 2 l</td><td>11</td><td>12</td><td class="low">1</td></tr>
+      <tr><td>Olive oil, 5 l</td><td>3</td><td>2</td><td>0</td></tr>
+    </table>
+  </div>
+
+  <section class="features" id="features">
+    <div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+      <h2>Count by shelf</h2>
+      <p>Lists follow the order of your walk-in and dry store, so a count takes minutes.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/></svg>
+      <h2>Par levels</h2>
+      <p>Set a par for each item. Anything under par goes on the next order.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/></svg>
+      <h2>Supplier orders</h2>
+      <p>Send each supplier their part of the list by email, or export it as CSV.</p>
+    </div>
+  </section>
+
+  <section class="price" id="pricing">
+    <h2>$19 per site, per month</h2>
+    <p>All features included. Cancel from the settings page at any time.</p>
+    <a class="btn" href="#">Start a 30-day trial</a>
+  </section>
+
+  <footer>Larder <a href="#">Privacy</a> <a href="#">Terms</a> <a href="#">Help</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tallybook - invoicing for freelancers</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #0b0b1a; color: #e9e9ff; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 40px; }
+  .logo { font-weight: 900; font-size: 22px; background: linear-gradient(90deg, #8b5cf6, #3b82f6); -webkit-background-clip: text; color: transparent; }
+  nav a { color: #c4b5fd; margin-left: 22px; text-decoration: none; font-size: 13px; }
+  .hero { text-align: center; padding: 110px 20px 90px; background: radial-gradient(circle at top, #4c1d95 0%, #0b0b1a 60%); }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.3em; font-size: 12px; color: #ec4899; font-weight: 800; }
+  h1 { font-size: 64px; font-weight: 900; margin: 18px 0; letter-spacing: -1px; }
+  .hero p { color: #a5b4fc; font-size: 20px; max-width: 640px; margin: 0 auto 36px; }
+  .btn { display: inline-block; padding: 16px 34px; border-radius: 999px; color: #fff; font-weight: 800; text-decoration: none;
+         background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%); box-shadow: 0 0 40px rgba(139, 92, 246, 0.7); }
+  .btn.ghost { background: transparent; border: 1px solid #10b981; color: #10b981; box-shadow: 0 0 24px rgba(16, 185, 129, 0.5); margin-left: 12px; }
+  .logos { width: 1200px; margin: 40px auto 0; display: flex; justify-content: space-between; color: #6b7280; font-weight: 700; }
+  section { padding: 80px 40px; }
+  h2 { text-align: center; font-size: 44px; font-weight: 800; margin: 10px 0 40px; }
+  .label { display: block; text-align: center; text-transform: uppercase; letter-spacing: 0.25em; font-size: 12px; color: #f59e0b; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .card { background: linear-gradient(180deg, rgba(139,92,246,0.18), rgba(59,130,246,0.08)); border: 1px solid #3b2f7a; border-radius: 20px; padding: 28px;
+          box-shadow: 0 10px 40px rgba(59, 130, 246, 0.35); }
+  .card .ico { font-size: 34px; }
+  .card h3 { font-weight: 800; margin: 14px 0 8px; }
+  .card p { color: #a5b4fc; font-size: 15px; line-height: 1.5; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .tier { border: 1px solid #312e81; border-radius: 20px; padding: 32px; text-align: center; }
+  .tier.pop { border-color: #ec4899; box-shadow: 0 0 60px rgba(236, 72, 153, 0.55); animation: float 3s ease-in-out infinite; }
+  .price { font-size: 48px; font-weight: 900; }
+  .tier ul { list-style: none; padding: 0; text-align: left; line-height: 2; }
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+  blockquote { max-width: 700px; margin: 0 auto 24px; font-size: 20px; font-style: italic; text-align: center; color: #ddd6fe; }
+  cite { display: block; margin-top: 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.2em; color: #3b82f6; font-style: normal; }
+  details { max-width: 760px; margin: 0 auto 12px; border: 1px solid #312e81; border-radius: 14px; padding: 18px 22px; }
+  summary { font-weight: 700; cursor: pointer; }
+  footer { padding: 40px; text-align: center; color: #6b7280; font-size: 12px; }
+  footer a { color: #8b5cf6; margin: 0 6px; font-size: 11px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Tallybook</div>
+  <div><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#signup">Log in</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="eyebrow">&#10024; The future of invoicing</div>
+  <h1>Unlock the power of effortless invoicing!</h1>
+  <p>Tallybook is the revolutionary, AI-powered platform that seamlessly supercharges how freelancers send invoices and get paid. &#128640;</p>
+  <a class="btn" href="#signup">Start free trial!</a><a class="btn ghost" href="#pricing">See pricing</a>
+  <div class="logos"><span>Used by designers</span><span>developers</span><span>translators</span><span>photographers</span><span>copywriters</span></div>
+</header>
+
+<section id="features">
+  <span class="label">Features</span>
+  <h2>Everything you need to get paid faster</h2>
+  <div class="grid">
+    <div class="card"><div class="ico">&#9889;</div><h3>Invoices in 60 seconds</h3><p>Pick a client, add line items and send a PDF invoice by email.</p></div>
+    <div class="card"><div class="ico">&#128176;</div><h3>Card and bank payments</h3><p>Clients pay by card or bank transfer from a link in the invoice.</p></div>
+    <div class="card"><div class="ico">&#128276;</div><h3>Automatic reminders</h3><p>Polite reminders go out 3, 7 and 14 days after the due date.</p></div>
+    <div class="card"><div class="ico">&#128202;</div><h3>Tax-ready reports</h3><p>Export income by quarter as CSV for your accountant.</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <span class="label">Pricing</span>
+  <h2>Simple pricing that scales with you</h2>
+  <div class="tiers">
+    <div class="tier"><h3>Starter</h3><div class="price">$0</div><ul><li>&#9989; 5 invoices a month</li><li>&#9989; Card payments</li></ul></div>
+    <div class="tier pop"><h3>Pro &#128293;</h3><div class="price">$12</div><ul><li>&#9989; Unlimited invoices</li><li>&#9989; Automatic reminders</li><li>&#9989; Tax-ready reports</li></ul></div>
+    <div class="tier"><h3>Studio</h3><div class="price">$29</div><ul><li>&#9989; Everything in Pro</li><li>&#9989; 5 team seats</li><li>&#9989; Custom branding</li></ul></div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <span class="label">Loved by freelancers</span>
+  <h2>What our users say</h2>
+  <blockquote>"I used to chase payments for weeks. Now reminders do it for me!"<cite>Mara Ilic, illustrator</cite></blockquote>
+  <blockquote>"The quarterly export saves me a full day at tax time."<cite>Tom Becker, web developer</cite></blockquote>
+</section>
+
+<section id="faq">
+  <span class="label">FAQ</span>
+  <h2>Questions? We've got answers!</h2>
+  <details><summary>Can I import clients from a spreadsheet?</summary><p>Yes, upload a CSV with name, email and address columns.</p></details>
+  <details><summary>Which currencies are supported?</summary><p>Invoices can be sent in 24 currencies; payouts arrive in your home currency.</p></details>
+  <details><summary>Can I cancel at any time?</summary><p>Yes. Your invoices stay available to download for 12 months.</p></details>
+</section>
+
+<section id="signup" style="text-align:center">
+  <h2>Ready to supercharge your cash flow? &#128176;</h2>
+  <a class="btn" href="#">Create your free account!</a>
+</section>
+
+<footer>&copy; 2026 Tallybook &middot; <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></footer>
+</body>
+</html>

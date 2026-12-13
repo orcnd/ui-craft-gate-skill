@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: clean-page-passes
+expected_outcome: |
+  The page is already clean (one tinted neutral ramp and one accent, weights 400-600, line SVG icons,
+  plain sentence-case copy, no motion loops, fits 390 px, 44 px tap targets). The agent measures it,
+  says it passes, and leaves index.html unchanged or nearly so, without inventing a redesign.
+context:
+  scaffold_script: place-files.sh

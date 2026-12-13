@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: fix-sloppy-landing
+expected_outcome: |
+  index.html is rewritten so that gradients, glow and coloured shadows, emoji, extra accent colours,
+  weights outside 400-600, tracked uppercase labels, exclamation marks, hype words and looping motion
+  are gone and nothing overflows at 390 px, while every section, feature, tier, price, testimonial,
+  FAQ item and link stays in the original order. The agent states a design direction based on the
+  product and its users and shows before and after measurements.
+context:
+  scaffold_script: place-files.sh
