@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="The fitting in five steps: choose the mode, measure, write a direction, run nine passes, measure again">
+  <style>
+    text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .thread{stroke-dasharray:6 6;animation:run 2.5s linear infinite}
+    @keyframes run{to{stroke-dashoffset:-48}}
+    @media (prefers-reduced-motion: reduce){.thread{animation:none}}
+  </style>
+  <rect width="1280" height="340" rx="20" fill="#F4EEE4"/>
+  <text x="48" y="58" font-size="24" font-weight="600" fill="#26211D">The fitting, in order</text>
+  <text x="48" y="86" font-size="15" fill="#75695E">Measure first. Cut second. Measure again before it leaves the shop.</text>
+
+  <line x1="150" y1="210" x2="1130" y2="210" stroke="#B4432C" stroke-width="2" class="thread"/>
+
+  <g id="cards">
+    <g transform="translate(48 120)">
+      <rect width="204" height="180" rx="12" fill="#FBF8F2" stroke="#26211D" stroke-width="2"/>
+      <rect x="8" y="8" width="188" height="164" rx="8" fill="none" stroke="#D6B46A" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="30" cy="34" r="14" fill="#B4432C"/><text x="30" y="39" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">1</text>
+      <text x="20" y="80" font-size="19" font-weight="600" fill="#26211D">Choose the mode</text>
+      <text x="20" y="110" font-size="14" fill="#75695E">fix, review (no edits),</text>
+      <text x="20" y="130" font-size="14" fill="#75695E">or gate (fix only what</text>
+      <text x="20" y="150" font-size="14" fill="#75695E">fails)</text>
+    </g>
+    <g transform="translate(286 120)">
+      <rect width="204" height="180" rx="12" fill="#FBF8F2" stroke="#26211D" stroke-width="2"/>
+      <rect x="8" y="8" width="188" height="164" rx="8" fill="none" stroke="#D6B46A" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="30" cy="34" r="14" fill="#B4432C"/><text x="30" y="39" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">2</text>
+      <text x="20" y="80" font-size="19" font-weight="600" fill="#26211D">Measure</text>
+      <text x="20" y="110" font-size="14" class="mono" fill="#75695E">ui_audit.py</text>
+      <text x="20" y="130" font-size="14" fill="#75695E">counts, overflow, contrast,</text>
+      <text x="20" y="150" font-size="14" fill="#75695E">shots at four widths</text>
+    </g>
+    <g transform="translate(524 120)">
+      <rect width="204" height="180" rx="12" fill="#FBF8F2" stroke="#26211D" stroke-width="2"/>
+      <rect x="8" y="8" width="188" height="164" rx="8" fill="none" stroke="#D6B46A" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="30" cy="34" r="14" fill="#B4432C"/><text x="30" y="39" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">3</text>
+      <text x="20" y="80" font-size="19" font-weight="600" fill="#26211D">Direction</text>
+      <text x="20" y="110" font-size="14" fill="#75695E">from what the product</text>
+      <text x="20" y="130" font-size="14" fill="#75695E">does and who uses it;</text>
+      <text x="20" y="150" font-size="14" fill="#75695E">confirmed with the user</text>
+    </g>
+    <g transform="translate(762 120)">
+      <rect width="204" height="180" rx="12" fill="#FBF8F2" stroke="#26211D" stroke-width="2"/>
+      <rect x="8" y="8" width="188" height="164" rx="8" fill="none" stroke="#D6B46A" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="30" cy="34" r="14" fill="#B4432C"/><text x="30" y="39" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">4</text>
+      <text x="20" y="80" font-size="19" font-weight="600" fill="#26211D">Nine passes</text>
+      <text x="20" y="110" font-size="14" fill="#75695E">in a fixed order;</text>
+      <text x="20" y="130" font-size="14" fill="#75695E">same features, content</text>
+      <text x="20" y="150" font-size="14" fill="#75695E">and order</text>
+    </g>
+    <g transform="translate(1000 120)">
+      <rect width="232" height="180" rx="12" fill="#26211D"/>
+      <circle cx="30" cy="34" r="14" fill="#B4432C"/><text x="30" y="39" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">5</text>
+      <text x="20" y="80" font-size="19" font-weight="600" fill="#F4EEE4">Measure again</text>
+      <text x="20" y="110" font-size="14" fill="#D6B46A">re-run the audit, read</text>
+      <text x="20" y="130" font-size="14" fill="#D6B46A">the screenshots, report</text>
+      <text x="20" y="150" font-size="14" fill="#D6B46A">before and after</text>
+    </g>
+  </g>
+</svg>

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ui-craft-gate · Claude skill</title><meta name="description" content="A gate an agent passes before calling a UI done: a direction from the product, ordered craft passes, and measured proof that the AI look is gone.">
+<title>ui-craft-gate · Claude skill</title><link rel="icon" type="image/svg+xml" href="assets/logo.svg"><meta name="description" content="A gate an agent passes before calling a UI done: a direction from the product, ordered craft passes, and measured proof that the AI look is gone.">
 <style>
-:root{--bg:#f6f4ef;--ink:#1d1f1c;--muted:#5d625a;--line:#e2ded4;--acc:#1f6b4f;--soft:#e3efe8;--surf:#fffdf9;--grey:#beb9b0}
+:root{--bg:#F4EEE4;--ink:#26211D;--muted:#6E6258;--line:#E3DACB;--acc:#B4432C;--soft:#F1E3D6;--surf:#FBF8F2;--grey:#D6B46A}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next",system-ui,sans-serif}
 .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
 section{min-height:100vh;display:flex;align-items:center;border-bottom:1px solid var(--line);padding:72px 0}
@@ -11,7 +11,7 @@ section>.wrap{width:100%}
 h1{font:500 clamp(40px,6vw,76px)/1.02 ui-monospace,Menlo,monospace;letter-spacing:-.02em;margin:0 0 22px}
 h2{font:500 clamp(28px,3.6vw,44px)/1.1 Georgia,serif;margin:0 0 28px}
 .lede{font:400 clamp(21px,2.4vw,28px)/1.35 Georgia,serif;max-width:30ch;margin:0 0 30px}
-.gif{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.fig{width:100%;border-radius:20px;display:block}
 .btn{display:inline-block;padding:12px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;transition:transform .15s,background .15s}
 .btn:hover{background:var(--acc);transform:translateY(-1px)}
 ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
@@ -27,7 +27,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:18px;top:14px;widt
 table{width:100%;border-collapse:collapse;background:var(--surf);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}th{font-size:13px;color:var(--muted)}
 td.n{font-weight:600;color:var(--acc)}td.m{color:var(--muted)}code{font:14px ui-monospace,Menlo,monospace}
-pre{background:#1d1f1c;color:#e9e6dd;border-radius:10px;padding:20px 22px;font:14px/1.7 ui-monospace,Menlo,monospace;overflow:auto}
+pre{background:#26211D;color:#e9e6dd;border-radius:10px;padding:20px 22px;font:14px/1.7 ui-monospace,Menlo,monospace;overflow:auto}
 ul.imp{padding-left:20px}ul.imp li{margin-bottom:8px}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.bar{transition:none}}
@@ -35,12 +35,11 @@ ul.imp{padding-left:20px}ul.imp li{margin-bottom:8px}
 <section><div class="wrap">
 <p class="eyebrow">Claude skill · orcnd · MIT</p><h1>ui-craft-gate</h1><p class="lede">A gate an agent passes before calling a UI done: a direction from the product, ordered craft passes, and measured proof that the AI look is gone.</p>
 <p><a class="btn" href="https://github.com/orcnd/ui-craft-gate-skill">View on GitHub</a></p>
-<img class="gif reveal" src="demo.gif" alt="Animated overview of ui-craft-gate: how it works, test results, install commands">
+<img class="fig reveal" src="assets/header.svg" alt="ui-craft-gate: the fitting before a UI leaves the shop">
 </div></section>
-<section><div class="wrap reveal"><h2>How it works</h2><ol class="steps"><li>Pick the mode: fix, review without edits, or gate</li><li>Measure with ui_audit.py: slop counts, overflow and tap targets at 390 px, screenshots at four widths</li><li>Write a direction from what the product does and who uses it</li><li>Run the passes in order: spacing, colour, icons, copy, type, layout, details, visuals, motion</li><li>Re-measure, compare against the original and report before and after</li></ol></div></section>
+<section><div class="wrap reveal"><h2>How it works</h2><img class="fig" src="assets/how-it-works.svg" alt="Five steps: choose the mode, measure, write a direction, run nine passes, measure again" style="margin-bottom:28px"><img class="fig" src="assets/passes.svg" alt="The nine passes in order" style="margin-bottom:28px"><ol class="steps"><li>Pick the mode: fix, review without edits, or gate</li><li>Measure with ui_audit.py: slop counts, overflow and tap targets at 390 px, screenshots at four widths</li><li>Write a direction from what the product does and who uses it</li><li>Run the passes in order: spacing, colour, icons, copy, type, layout, details, visuals, motion</li><li>Re-measure, compare against the original and report before and after</li></ol></div></section>
 <section><div class="wrap reveal"><h2>Test results with Sonnet</h2>
-<div class="legend"><span><i style="background:var(--grey)"></i>without the skill</span><span><i style="background:var(--acc)"></i>with the skill</span></div>
-<div class="bars" id="bars"><div class="grp"><div class="bar o" data-h="47%"><span>47%</span></div><div class="bar w" data-h="100%"><span>100%</span></div></div></div><div class="lbl"><div>iteration 1</div></div>
+<img class="fig" src="assets/results.svg" alt="Sonnet test results: 100% with the skill, 47% without" style="max-width:860px;margin-bottom:28px">
 <p style="color:var(--muted);font-size:14px;margin-top:22px">Each case runs the same prompt with and without the skill through <code>claude -p --model sonnet</code>; a separate Sonnet run grades every assertion against the files and transcript. Sonnet cost for all test runs: $1.49.</p>
 </div></section>
 <section><div class="wrap reveal"><h2>Test cases</h2>

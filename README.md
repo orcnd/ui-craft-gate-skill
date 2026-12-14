@@ -1,14 +1,61 @@
-# ui-craft-gate
+<p align="center"><img src="assets/header.svg" alt="ui-craft-gate: the fitting before a UI leaves the shop" width="100%"></p>
 
-![demo](docs/demo.gif)
+Agents tend to ship the same look. Purple to blue gradients, glowing cards, emoji as icons, a new
+accent per section, hype copy with exclamation marks, a fixed width that breaks phones.
 
-A Claude skill that an agent passes before it calls a UI done. Agents tend to ship the same look:
-purple to blue gradients, glowing cards, emoji as icons, a new accent colour per section, extra-bold
-headings with tracked uppercase labels, "Unlock the power of...!" copy, floating cards, and a fixed
-width that breaks phones. This skill sets a design direction from what the product does and who uses
-it, runs ordered craft passes based on the unslop method, and backs the verdict with numbers from a
-bundled audit script and screenshots at 1440, 1024, 768 and 390 px. It also knows when to stop: a page
-that is already clean passes without changes.
+ui-craft-gate is the fitting a page goes through before an agent calls it done. It takes measurements,
+sets a direction from the product, runs ordered craft passes, and measures again.
+
+## The cloth it rejects
+
+| Pattern | What the audit counts |
+|---|---|
+| Gradients, glow, coloured shadows | each occurrence |
+| Emoji in UI text | each emoji |
+| Too many accent colours | distinct hues, clustered within 20 degrees |
+| Heavy type | font weights outside 400-600 |
+| Shouting labels and copy | tracked uppercase labels, exclamation marks, hype words |
+| Restless motion | looping or overshooting animation |
+| Breaks on phones | horizontal overflow at 390 px (live) |
+| Hard to use | tap targets under 44 px, text contrast below AA (live) |
+
+A page that is already clean passes without changes. Inventing work to look busy counts as a failure.
+
+## Three ways to bring a page in
+
+| You ask | Mode | Files edited? |
+|---|---|---|
+| "Clean it up", "make it look less AI-made" | Fix | yes, product kept intact |
+| "Review it", "don't change it" | Review | no |
+| "Is it ready to ship?" | Gate | only what fails |
+
+## The fitting
+
+<p align="center"><img src="assets/how-it-works.svg" alt="Five steps: choose the mode, measure, write a direction, run nine passes, measure again" width="100%"></p>
+
+The direction comes from what the product does and who uses it. In an interactive session the user
+confirms it. In a non-interactive run it is stated as an assumption.
+
+<p align="center"><img src="assets/passes.svg" alt="The nine passes in order: spacing, colour, icons, copy, type, layout, details, visuals, motion" width="100%"></p>
+
+Same features, same content, same order. Chrome stays quiet. One or two moments carry the page.
+
+<details>
+<summary>The tape measure: <code>ui_audit.py</code> in detail</summary>
+
+- Static checks: gradients, glow and coloured shadows, emoji in UI text, distinct accent hues,
+  font weights outside 400-600, tracked uppercase labels, exclamation marks, hype words, looping or
+  overshooting motion.
+- `--live`: horizontal overflow at 390 px with the offending element, tap targets under 44 px,
+  text contrast below AA.
+- `--shots DIR`: full-page screenshots at 1440, 1024, 768 and 390 px.
+- `--compare original.html`: flags lost sections, facts or reordering.
+
+An optional attention check uses a gaze heatmap the user supplies (for example from Orion Redesign by
+Paradigm Machines, or the open UIGaze model). It confirms the primary action sits in the
+first-fixation region. Without a heatmap the check is skipped and the report says so.
+
+</details>
 
 ## Install
 
@@ -27,14 +74,16 @@ Recommended companions:
 - unslop by Damir Sokolovsky, the full craft method: `npx -y skills add heydamir/unslop --skill unslop --agent claude-code`
 - Jakub Krehel's review lenses: `npx skills add jakubkrehel/skills`
 
-## Usage
+## At the counter
+
+Ask in plain words:
 
 - "This landing page looks AI-generated. Clean it up but keep every section."
 - "Review this page and tell me what makes it look cheap. Don't change it. Include screenshots at four sizes."
 - "Before I ship this page, make sure it doesn't look AI-made."
 - "Here is a gaze heatmap of the hero. Is the signup button where people look first?"
 
-Run the audit on its own:
+Or run the audit on its own:
 
 ```
 python3 skills/ui-craft-gate/scripts/ui_audit.py index.html --live --shots shots/
@@ -50,50 +99,20 @@ python3 skills/ui-craft-gate/scripts/ui_audit.py index.html --live --shots shots
 RESULT: FAIL (...)
 ```
 
-## How it works
+## Fitting results
 
-1. Pick the mode: fix, review (no file edits) or gate (fix only what fails).
-2. Measure first: `ui_audit.py` counts gradients, glow and coloured shadows, emoji in UI text,
-   distinct accent hues, font weights outside 400-600, tracked uppercase labels, exclamation marks,
-   hype words and looping or overshooting motion; with `--live` it checks horizontal overflow, tap
-   targets under 44 px and text contrast below AA at 390 px; with `--shots` it saves full-page
-   screenshots at four widths; with `--compare original.html` it flags lost sections, facts or order.
-3. Write a direction from the product and its users, and confirm it with the user (or state it as an
-   assumption in non-interactive runs).
-4. Run the nine passes in order: spacing, colour, icons, copy, type, layout, details, visuals, motion.
-   The product stays intact: same features, content and order. Chrome stays quiet; one or two moments
-   carry the page.
-5. Re-run the audit and look at the screenshots. Report before and after numbers.
+<p align="center"><img src="assets/results.svg" alt="Sonnet test results: 100% with the skill, 47% without" width="100%"></p>
 
-An optional attention check uses a gaze heatmap the user supplies (for example from Orion Redesign by
-Paradigm Machines, or the open UIGaze model) to confirm the primary action sits in the first-fixation
-region. Without a heatmap the check is skipped and the report says so.
-
-## Tests
-
-Model: claude-sonnet (via `claude -p --model sonnet`), one run per case and configuration.
-
-| Case | What it checks | With skill | Without skill |
-|---|---|---|---|
-| fix-sloppy-landing | Clean up an AI-looking landing page without dropping any section or feature | 4/4 | 1/4 |
-| review-only-no-edits | Review a page in pass order with screenshots at four widths, changing nothing | 4/4 | 2/4 |
-| clean-page-passes | Gate a page that is already clean: measure it and do not invent changes | 3/3 | 2/3 |
-
-Overall: 100% with the skill, 47% without. The improvements made after this run (contrast check,
-`--compare`, load waits) were checked by hand; a second model run hit a usage limit, see `results/notes.md`.
+- Sonnet ran each case once with the skill and once without: 11/11 against 5/11.
+- The largest gap is the fix case: 4/4 with the skill, 1/4 without.
+- These numbers are from iteration 1. The later script changes (contrast check, `--compare`, load
+  waits) were checked by hand. A second model run hit a usage limit. See `results/notes.md`.
+- The clean-page fixture was corrected after iteration 1 to fix one real AA contrast miss.
 
 Re-run with `claude plugin eval skills/ui-craft-gate --allow-tools Write,Edit,Bash --scaffold`.
 Each case ships an independent grader script in `files/.grader/` that does not share code with the skill.
 
-## Credits and licence
-
-- The craft passes follow **unslop** by Damir Sokolovsky (github.com/heydamir/unslop), licensed
-  CC BY 4.0. This skill summarises the principles in its own words and does not include unslop's text.
-- The review lenses are **jakubkrehel/skills** by Jakub Krehel (interfaces.dev), MIT. Referenced, not bundled.
-- The agent-browser session pattern in `ui_audit.py` follows `page_check.sh` from orcnd/orc-stack-skill.
-- This repository: MIT, see LICENSE.
-
-## Limitations
+## What the tape cannot measure
 
 - The audit reads the page's own CSS and inline styles as text. Styles injected by JavaScript at runtime
   or utility frameworks other than common Tailwind class names are only partly covered; the screenshots
@@ -103,3 +122,11 @@ Each case ships an independent grader script in `files/.grader/` that does not s
 - Taste is not measured. Passing the audit means the common slop patterns are gone, not that the page
   is good; the direction and the screenshots still need a person or a careful agent.
 - The heatmap check needs a heatmap image from the user; the skill does not predict gaze itself.
+
+## Credits and licence
+
+- The craft passes follow **unslop** by Damir Sokolovsky (github.com/heydamir/unslop), licensed
+  CC BY 4.0. This skill summarises the principles in its own words and does not include unslop's text.
+- The review lenses are **jakubkrehel/skills** by Jakub Krehel (interfaces.dev), MIT. Referenced, not bundled.
+- The agent-browser session pattern in `ui_audit.py` follows `page_check.sh` from orcnd/orc-stack-skill.
+- This repository: MIT, see LICENSE.

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="260" viewBox="0 0 1280 260" role="img" aria-label="The nine craft passes in order: spacing, colour, icons, copy, type, layout, details, visuals, motion">
+  <style>
+    text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  </style>
+  <rect width="1280" height="260" rx="20" fill="#F4EEE4"/>
+  <text x="48" y="54" font-size="22" font-weight="600" fill="#26211D">Nine passes, one tape, always in this order</text>
+  <rect x="48" y="110" width="1184" height="40" rx="4" fill="#D6B46A"/>
+  <path d="M48.0 110v40M69.9 110v10M91.9 110v10M113.8 110v10M135.7 110v10M157.6 110v10M179.6 110v40M201.5 110v10M223.4 110v10M245.3 110v10M267.3 110v10M289.2 110v10M311.1 110v40M333.0 110v10M355.0 110v10M376.9 110v10M398.8 110v10M420.7 110v10M442.7 110v40M464.6 110v10M486.5 110v10M508.4 110v10M530.4 110v10M552.3 110v10M574.2 110v40M596.1 110v10M618.1 110v10M640.0 110v10M661.9 110v10M683.9 110v10M705.8 110v40M727.7 110v10M749.6 110v10M771.6 110v10M793.5 110v10M815.4 110v10M837.3 110v40M859.3 110v10M881.2 110v10M903.1 110v10M925.0 110v10M947.0 110v10M968.9 110v40M990.8 110v10M1012.7 110v10M1034.7 110v10M1056.6 110v10M1078.5 110v10M1100.4 110v40M1122.4 110v10M1144.3 110v10M1166.2 110v10M1188.1 110v10M1210.1 110v10M1232.0 110v40" stroke="#26211D" stroke-width="1.5"/>
+  <line x1="113.8" y1="84" x2="113.8" y2="112" stroke="#75695E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="113.8" cy="84" r="15" fill="#B4432C"/>
+  <text x="113.8" y="89" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">1</text>
+  <text x="113.8" y="180" font-size="17" font-weight="600" fill="#26211D" text-anchor="middle">spacing</text>
+  <line x1="245.3" y1="84" x2="245.3" y2="112" stroke="#75695E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="245.3" cy="84" r="15" fill="#B4432C"/>
+  <text x="245.3" y="89" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">2</text>
+  <text x="245.3" y="180" font-size="17" font-weight="600" fill="#26211D" text-anchor="middle">colour</text>
+  <line x1="376.9" y1="84" x2="376.9" y2="112" stroke="#75695E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="376.9" cy="84" r="15" fill="#B4432C"/>
+  <text x="376.9" y="89" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">3</text>
+  <text x="376.9" y="180" font-size="17" font-weight="600" fill="#26211D" text-anchor="middle">icons</text>
+  <line x1="508.4" y1="84" x2="508.4" y2="112" stroke="#75695E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="508.4" cy="84" r="15" fill="#B4432C"/>
+  <text x="508.4" y="89" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">4</text>
+  <text x="508.4" y="180" font-size="17" font-weight="600" fill="#26211D" text-anchor="middle">copy</text>
+  <line x1="640.0" y1="84" x2="640.0" y2="112" stroke="#75695E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="640.0" cy="84" r="15" fill="#B4432C"/>
+  <text x="640.0" y="89" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">5</text>
+  <text x="640.0" y="180" font-size="17" font-weight="600" fill="#26211D" text-anchor="middle">type</text>
+  <line x1="771.6" y1="84" x2="771.6" y2="112" stroke="#75695E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="771.6" cy="84" r="15" fill="#B4432C"/>
+  <text x="771.6" y="89" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">6</text>
+  <text x="771.6" y="180" font-size="17" font-weight="600" fill="#26211D" text-anchor="middle">layout</text>
+  <line x1="903.1" y1="84" x2="903.1" y2="112" stroke="#75695E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="903.1" cy="84" r="15" fill="#B4432C"/>
+  <text x="903.1" y="89" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">7</text>
+  <text x="903.1" y="180" font-size="17" font-weight="600" fill="#26211D" text-anchor="middle">details</text>
+  <line x1="1034.7" y1="84" x2="1034.7" y2="112" stroke="#75695E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="1034.7" cy="84" r="15" fill="#B4432C"/>
+  <text x="1034.7" y="89" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">8</text>
+  <text x="1034.7" y="180" font-size="17" font-weight="600" fill="#26211D" text-anchor="middle">visuals</text>
+  <line x1="1166.2" y1="84" x2="1166.2" y2="112" stroke="#75695E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="1166.2" cy="84" r="15" fill="#B4432C"/>
+  <text x="1166.2" y="89" font-size="14" font-weight="600" fill="#FBF8F2" text-anchor="middle">9</text>
+  <text x="1166.2" y="180" font-size="17" font-weight="600" fill="#26211D" text-anchor="middle">motion</text>
+  <text x="48" y="226" font-size="15" fill="#75695E">The product stays intact. Chrome stays quiet. One or two moments carry the page.</text>
+</svg>

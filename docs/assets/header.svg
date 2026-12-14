@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="ui-craft-gate: the fitting before a UI leaves the shop">
+  <style>
+    .sans{font-family:ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .seam{stroke-dasharray:8 6;animation:stitch 3s linear infinite}
+    .pin{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+    .marker{animation:fit 8s ease-in-out infinite}
+    @keyframes stitch{to{stroke-dashoffset:-56}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+    @keyframes fit{0%,20%{transform:translateX(0)}25%,45%{transform:translateX(116px)}50%,70%{transform:translateX(194px)}75%,95%{transform:translateX(321px)}100%{transform:translateX(0)}}
+    @media (prefers-reduced-motion: reduce){.seam,.pin,.marker{animation:none}}
+  </style>
+  <defs>
+    <pattern id="mat" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#26211D" stroke-opacity=".06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="400" rx="24" fill="#F4EEE4"/>
+  <rect width="1280" height="400" rx="24" fill="url(#mat)"/>
+
+  <!-- logo -->
+  <g transform="translate(64 48) scale(0.875)">
+    <rect x="4" y="4" width="120" height="120" rx="28" fill="#26211D"/>
+    <rect x="18" y="78" width="92" height="22" rx="3" fill="#D6B46A"/>
+    <g stroke="#26211D" stroke-width="3" stroke-linecap="round">
+      <line x1="30" y1="78" x2="30" y2="90"/><line x1="44" y1="78" x2="44" y2="85"/>
+      <line x1="58" y1="78" x2="58" y2="90"/><line x1="72" y1="78" x2="72" y2="85"/>
+      <line x1="86" y1="78" x2="86" y2="90"/><line x1="100" y1="78" x2="100" y2="85"/>
+    </g>
+    <line x1="40" y1="68" x2="78" y2="34" stroke="#F4EEE4" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="82" cy="30" r="14" fill="#B4432C"/>
+  </g>
+
+  <text x="64" y="236" class="sans" font-size="64" font-weight="600" fill="#26211D" letter-spacing="-1">ui-craft-gate</text>
+  <text x="64" y="284" class="sans" font-size="26" fill="#26211D">The fitting before a UI leaves the shop.</text>
+  <text x="64" y="320" class="sans" font-size="19" fill="#75695E">A direction from the product, nine ordered passes, measured proof.</text>
+
+  <!-- tape measure with breakpoints -->
+  <g transform="translate(780 78)">
+    <rect x="0" y="0" width="440" height="26" rx="3" fill="#D6B46A"/>
+    <g stroke="#26211D" stroke-width="1.5">
+      <path d="M11 0v7M22 0v7M33 0v7M44 0v12M55 0v7M66 0v7M77 0v7M88 0v12M99 0v7M110 0v7M121 0v7M132 0v12M143 0v7M154 0v7M165 0v7M176 0v12M187 0v7M198 0v7M209 0v7M220 0v12M231 0v7M242 0v7M253 0v7M264 0v12M275 0v7M286 0v7M297 0v7M308 0v12M319 0v7M330 0v7M341 0v7M352 0v12M363 0v7M374 0v7M385 0v7M396 0v12M407 0v7M418 0v7M429 0v7"/>
+    </g>
+    <g class="mono" font-size="13" fill="#75695E" text-anchor="middle">
+      <text x="119" y="-10">390</text><text x="235" y="-10">768</text><text x="313" y="-10">1024</text><text x="440" y="-10">1440</text>
+    </g>
+    <g class="marker">
+      <path d="M119 26l-7 10h14z" fill="#B4432C"/>
+    </g>
+  </g>
+
+  <!-- the garment: a page pinned on the mat -->
+  <rect x="800" y="128" width="400" height="216" rx="10" fill="#FBF8F2" stroke="#26211D" stroke-width="2"/>
+  <rect x="812" y="140" width="376" height="192" rx="6" fill="none" stroke="#B4432C" stroke-width="2" class="seam"/>
+  <g fill="#26211D">
+    <rect x="828" y="156" width="70" height="10" rx="2"/>
+    <rect x="1100" y="156" width="70" height="10" rx="2" fill-opacity=".25"/>
+    <rect x="828" y="190" width="210" height="18" rx="3"/>
+    <rect x="828" y="216" width="160" height="10" rx="2" fill-opacity=".35"/>
+    <rect x="828" y="240" width="88" height="24" rx="12" fill="#B4432C"/>
+    <rect x="828" y="284" width="104" height="34" rx="4" fill-opacity=".12"/>
+    <rect x="948" y="284" width="104" height="34" rx="4" fill-opacity=".12"/>
+    <rect x="1068" y="284" width="104" height="34" rx="4" fill-opacity=".12"/>
+    <rect x="1068" y="186" width="104" height="80" rx="6" fill-opacity=".08"/>
+  </g>
+
+  <!-- pins -->
+  <g stroke="#75695E" stroke-width="2.5" stroke-linecap="round">
+    <line x1="800" y1="128" x2="784" y2="116"/><line x1="1200" y1="128" x2="1216" y2="116"/>
+    <line x1="800" y1="344" x2="784" y2="356"/><line x1="1200" y1="344" x2="1216" y2="356"/>
+  </g>
+  <circle cx="800" cy="128" r="7" fill="#B4432C" class="pin"/>
+  <circle cx="1200" cy="128" r="7" fill="#B4432C"/>
+  <circle cx="800" cy="344" r="7" fill="#B4432C"/>
+  <circle cx="1200" cy="344" r="7" fill="#B4432C"/>
+</svg>
